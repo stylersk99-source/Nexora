@@ -1,134 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NEXORA — gaming news, guides, reviews and updates.">
-  <title>NEXORA — Gaming, Beyond Play</title>
-  <style>
-    :root {
-      --bg: #080b12;
-      --panel: #101725;
-      --panel2: #131d2e;
-      --text: #f3f6fc;
-      --muted: #9aa8bd;
-      --blue: #55a7ff;
-      --cyan: #66e4ed;
-      --line: rgba(160,190,230,.14);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: radial-gradient(ellipse at 75% -15%, #17345a 0, transparent 38%), var(--bg);
-      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    header { border-bottom: 1px solid var(--line); background: rgba(8,11,18,.82); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); }
-    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing: .16em; font-size: 21px; }
-    .mark { width:31px; height:31px; display:grid; place-items:center; border:2px solid var(--blue); color:var(--cyan); transform: rotate(45deg); border-radius:8px; box-shadow:0 0 22px #328bff55; }
-    .mark span { transform:rotate(-45deg); font-size:15px; }
-    nav { display:flex; gap:26px; color:var(--muted); font-size:13px; font-weight:650; }
-    nav a:hover { color:var(--cyan); }
-    .hero { padding:82px 0 60px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:50px; }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.19em; font-size:11px; font-weight:800; }
-    h1 { font-size:clamp(44px,7vw,76px); line-height:.98; letter-spacing:-.055em; margin:18px 0; }
-    h1 span { color:var(--blue); }
-    .lead { max-width:540px; color:var(--muted); line-height:1.75; font-size:16px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-    .btn { display:inline-flex; padding:13px 19px; border-radius:9px; font-weight:800; font-size:13px; background:linear-gradient(110deg,#398cff,#53c8e8); color:#06101e; }
-    .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-    .hero-art { min-height:330px; border:1px solid #65b5ff3b; border-radius:22px; background:
-      linear-gradient(145deg, #16345a99, #0d1423 60%),
-      repeating-linear-gradient(135deg, transparent 0 18px, #4da7ff0c 18px 20px);
-      position:relative; overflow:hidden; display:grid; place-items:center; }
-    .hero-art:before,.hero-art:after { content:""; position:absolute; border:1px solid #65d8ff44; border-radius:50%; width:260px; height:260px; transform:rotate(-28deg) scaleX(1.5); }
-    .hero-art:after { width:180px; height:180px; transform:rotate(38deg) scaleX(1.5); }
-    .orb { width:150px; height:150px; border-radius:35%; transform:rotate(45deg); background:linear-gradient(135deg,#7ce8ef,#348bff 60%,#192e70); box-shadow:0 0 70px #338fff99, inset 0 0 30px #ffffff66; display:grid; place-items:center; z-index:1; }
-    .orb span { transform:rotate(-45deg); font-size:54px; font-weight:950; color:#071321; }
-    .art-label { position:absolute; bottom:22px; left:24px; color:#c5d6ec; letter-spacing:.16em; font-size:10px; font-weight:800; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin:30px 0 20px; }
-    h2 { font-size:26px; letter-spacing:-.03em; margin:0; }
-    .section-head p { color:var(--muted); font-size:13px; margin:7px 0 0; }
-    .tag { color:var(--cyan); font-size:10px; letter-spacing:.13em; text-transform:uppercase; font-weight:850; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
-    .card { background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:15px; overflow:hidden; transition:.2s; }
-    .card:hover { transform:translateY(-4px); border-color:#55a7ff70; }
-    .thumb { height:145px; display:flex; align-items:end; padding:17px; background:linear-gradient(135deg,#1d4772,#111b31 68%,#142c4c); position:relative; overflow:hidden; }
-    .thumb:before { content:""; position:absolute; width:180px; height:180px; border:1px solid #9bdfff55; border-radius:50%; right:-30px; top:-65px; box-shadow:0 0 0 22px #83caff0b,0 0 0 45px #83caff08; }
-    .thumb b { position:relative; font-size:30px; letter-spacing:-.06em; color:#d8f4ff; text-shadow:0 3px 22px #000; }
-    .thumb.purple { background:linear-gradient(135deg,#493078,#15172d 70%,#2b1d50); }
-    .thumb.teal { background:linear-gradient(135deg,#17616a,#10212c 70%,#153b4d); }
-    .card-body { padding:19px; }
-    .meta { color:var(--cyan); text-transform:uppercase; letter-spacing:.12em; font-size:10px; font-weight:800; }
-    h3 { margin:10px 0 8px; font-size:17px; }
-    .card p { color:var(--muted); font-size:13px; line-height:1.65; margin:0; }
-    .read { display:inline-block; margin-top:16px; color:#8fcaff; font-size:12px; font-weight:800; }
-    .categories { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:25px 0 70px; }
-    .cat { border:1px solid var(--line); background:#0d1420; border-radius:12px; padding:17px; }
-    .cat strong { display:block; font-size:14px; }
-    .cat span { display:block; color:var(--muted); font-size:11px; margin-top:5px; }
-    .about { border:1px solid var(--line); border-radius:18px; padding:28px; background:linear-gradient(110deg,#12243a,#0d1420); margin-bottom:65px; display:flex; justify-content:space-between; gap:25px; align-items:center; }
-    .about p { max-width:650px; color:var(--muted); line-height:1.7; margin-bottom:0; font-size:14px; }
-    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; gap:15px; }
-    @media(max-width:760px) {
-      .hero { grid-template-columns:1fr; padding-top:55px; gap:28px; }
-      .hero-art { min-height:250px; }
-      .grid { grid-template-columns:1fr; }
-      .categories { grid-template-columns:repeat(2,1fr); }
-      nav { gap:13px; font-size:11px; }
-      .brand { font-size:17px; }
-      .about { display:block; }
-      footer { flex-direction:column; }
-    }
-    @media(max-width:420px) { .wrap { width:calc(100% - 28px); } nav a:nth-child(3) { display:none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA Gaming News, Guides and Reviews">
+<title>NEXORA — Gaming Beyond Play</title>
+
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#111a29;
+  --blue:#55a7ff;
+  --cyan:#66e4ed;
+  --text:#f3f6fc;
+  --muted:#9aa8bd;
+  --line:rgba(160,190,230,.15);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(ellipse at 70% 0%,#17345a 0,transparent 35%),var(--bg);
+ color:var(--text);font-family:Arial, sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+
+header{
+ position:sticky;top:0;z-index:10;
+ background:#080b12ed;backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:900;letter-spacing:4px}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:25px;color:var(--muted);font-size:13px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+
+.hero{padding:85px 0 65px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow,.tag{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(45px,7vw,75px);line-height:1;margin:20px 0;letter-spacing:-3px}
+h1 span{color:var(--blue)}
+.lead{color:var(--muted);line-height:1.8;max-width:530px}
+.btn{
+ display:inline-block;padding:13px 20px;border-radius:8px;
+ background:linear-gradient(110deg,#398cff,#53c8e8);
+ color:#06101e;font-weight:bold;font-size:13px;border:0;cursor:pointer;
+}
+.btn.secondary{background:transparent;color:white;border:1px solid var(--line)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-art{
+ min-height:300px;border:1px solid #65b5ff55;border-radius:22px;
+ background:linear-gradient(145deg,#16345a,#0d1423 65%);
+ display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.orb{
+ width:145px;height:145px;border-radius:35%;transform:rotate(45deg);
+ background:linear-gradient(135deg,#7ce8ef,#348bff 60%,#192e70);
+ box-shadow:0 0 80px #338fff99;display:grid;place-items:center;
+}
+.orb span{transform:rotate(-45deg);font-size:60px;font-weight:900;color:#071321}
+.art-label{position:absolute;bottom:20px;left:22px;color:#c5d6ec;font-size:10px;letter-spacing:3px}
+
+.section-head{margin:35px 0 22px}
+h2{font-size:27px;margin:9px 0}
+.section-head p{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ background:linear-gradient(150deg,#17263b,#101725);
+ border:1px solid var(--line);border-radius:14px;overflow:hidden;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.thumb{
+ height:155px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#24568a,#111b31);
+ position:relative;overflow:hidden;
+}
+.thumb b{font-size:38px;letter-spacing:-2px;color:#d8f4ff}
+.thumb.purple{background:linear-gradient(135deg,#56358c,#17172e)}
+.thumb.teal{background:linear-gradient(135deg,#17616a,#10212c)}
+.thumb.orange{background:linear-gradient(135deg,#a35a22,#25172a)}
+.card-body{padding:20px}
+.meta{color:var(--cyan);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+h3{font-size:18px;margin:12px 0}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.read{display:inline-block;margin-top:15px;color:#8fcaff;font-size:13px;font-weight:bold}
+
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:25px 0 70px}
+.cat{
+ padding:20px;background:#101725;border:1px solid var(--line);
+ border-radius:12px;cursor:pointer;transition:.2s;
+}
+.cat:hover{border-color:var(--blue);background:#17263b;transform:translateY(-3px)}
+.cat strong{display:block;font-size:15px}
+.cat span{color:var(--muted);font-size:11px;display:block;margin-top:7px}
+
+.about{padding:28px;background:linear-gradient(110deg,#12243a,#0d1420);border:1px solid var(--line);border-radius:17px;margin-bottom:65px}
+.about p{color:var(--muted);line-height:1.8;font-size:14px;max-width:700px}
+
+footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+
+#page{min-height:450px;padding:45px 0 75px}
+.back{display:inline-block;color:var(--cyan);margin-bottom:30px;font-size:13px;font-weight:bold}
+.game-hero{padding:35px;background:linear-gradient(120deg,#15385b,#111725);border:1px solid var(--line);border-radius:17px;margin-bottom:35px}
+.game-hero h1{font-size:48px}
+.article{max-width:850px;margin:auto}
+.article h1{font-size:43px;line-height:1.15}
+.article p{color:var(--muted);line-height:1.9;font-size:15px}
+.article h2{margin-top:35px}
+.hidden{display:none!important}
+
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:50px}
+ .grid{grid-template-columns:1fr}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ nav{gap:12px;font-size:11px}
+ .hero-art{min-height:230px}
+ footer{flex-direction:column}
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="mark"><span>N</span></span>NEXORA</a>
-    <nav aria-label="Main navigation">
-      <a href="#news">News</a><a href="#categories">Categories</a><a href="#about">About</a>
-    </nav>
-  </div>
+ <div class="wrap nav">
+  <a class="brand" href="#" onclick="goHome()">NEXORA<span>.</span></a>
+  <nav>
+   <a href="#" onclick="goHome()">Home</a>
+   <a href="#games" onclick="goHome()">Games</a>
+   <a href="#news" onclick="goHome()">News</a>
+   <a href="#about" onclick="goHome()">About</a>
+  </nav>
+ </div>
 </header>
+
 <main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="eyebrow">The gaming world, in one place</div>
-      <h1>PLAY MORE.<br><span>KNOW MORE.</span></h1>
-      <p class="lead">Your place for gaming news, useful guides and the stories behind the games. Discover what’s happening across the gaming world.</p>
-      <div class="actions"><a class="btn" href="#news">Explore latest stories</a><a class="btn secondary" href="#categories">Browse games</a></div>
-    </div>
-    <div class="hero-art" aria-label="NEXORA abstract blue gaming artwork"><div class="orb"><span>N</span></div><div class="art-label">NEXORA / GAMING CULTURE</div></div>
-  </section>
 
-  <section id="news">
-    <div class="section-head"><div><div class="tag">Fresh from the gaming world</div><h2>Featured stories</h2><p>Starter sections — replace these sample cards with your own articles.</p></div></div>
-    <div class="grid">
-      <article class="card"><div class="thumb"><b>FPS</b></div><div class="card-body"><div class="meta">PC Gaming · Guides</div><h3>Get more from your gaming PC</h3><p>Build a smoother setup with practical tips on settings, performance and keeping your games running well.</p><a class="read" href="#about">Read more →</a></div></article>
-      <article class="card"><div class="thumb purple"><b>NEW</b></div><div class="card-body"><div class="meta">Gaming · News</div><h3>What makes a great game update?</h3><p>New maps, fresh modes and quality-of-life changes can give a game a whole new feel.</p><a class="read" href="#about">Read more →</a></div></article>
-      <article class="card"><div class="thumb teal"><b>GG</b></div><div class="card-body"><div class="meta">Community · Features</div><h3>Games are better together</h3><p>From co-op missions to competitive matches, explore what makes gaming communities special.</p><a class="read" href="#about">Read more →</a></div></article>
-    </div>
-  </section>
+<div id="home">
 
-  <section id="categories">
-    <div class="section-head"><div><div class="tag">Find your next read</div><h2>Explore categories</h2></div></div>
-    <div class="categories">
-      <a class="cat" href="#news"><strong>Fortnite</strong><span>Updates & tips</span></a>
-      <a class="cat" href="#news"><strong>GTA</strong><span>News & guides</span></a>
-      <a class="cat" href="#news"><strong>Counter-Strike 2</strong><span>Settings & esports</span></a>
-      <a class="cat" href="#news"><strong>PC Gaming</strong><span>Hardware & performance</span></a>
-    </div>
-  </section>
+<section class="hero">
+ <div>
+  <div class="eyebrow">The gaming world, in one place</div>
+  <h1>PLAY MORE.<br><span>KNOW MORE.</span></h1>
+  <p class="lead">Your place for gaming news, useful guides and the stories behind the games. Discover what's happening across the gaming world.</p>
+  <div class="actions">
+   <a class="btn" href="#games">Explore games</a>
+   <a class="btn secondary" href="#news">Latest news</a>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="orb"><span>N</span></div>
+  <div class="art-label">NEXORA / GAMING CULTURE</div>
+ </div>
+</section>
 
-  <section class="about" id="about">
-    <div><div class="tag">About NEXORA</div><h2>Gaming, beyond play.</h2><p>NEXORA is an independent gaming site in the making. Our goal is to make gaming news, guides and useful information easy to discover. This is the first version of the site — new original articles will make it come alive.</p></div>
-    <a class="btn secondary" href="#news">Back to stories ↑</a>
-  </section>
+<section id="games">
+ <div class="section-head">
+  <div class="tag">Choose your game</div>
+  <h2>Explore Games</h2>
+  <p>Discover games, guides and updates.</p>
+ </div>
+
+ <div class="grid">
+
+  <a class="card" href="#game/fortnite" onclick="showGame('fortnite')">
+   <div class="thumb"><b>FORTNITE</b></div>
+   <div class="card-body">
+    <div class="meta">Battle Royale</div>
+    <h3>Fortnite</h3>
+    <p>Updates, weapons, maps, tips and everything happening in Fortnite.</p>
+    <span class="read">Explore Fortnite →</span>
+   </div>
+  </a>
+
+  <a class="card" href="#game/gta" onclick="showGame('gta')">
+   <div class="thumb purple"><b>GTA V</b></div>
+   <div class="card-body">
+    <div class="meta">Open World</div>
+    <h3>Grand Theft Auto V</h3>
+    <p>Discover GTA Online, missions, updates and useful guides.</p>
+    <span class="read">Explore GTA →</span>
+   </div>
+  </a>
+
+  <a class="card" href="#game/cs2" onclick="showGame('cs2')">
+   <div class="thumb teal"><b>CS2</b></div>
+   <div class="card-body">
+    <div class="meta">Competitive FPS</div>
+    <h3>Counter-Strike 2</h3>
+    <p>Settings, strategies, esports and competitive gaming.</p>
+    <span class="read">Explore CS2 →</span>
+   </div>
+  </a>
+
+  <a class="card" href="#game/pc" onclick="showGame('pc')">
+   <div class="thumb orange"><b>PC GAMING</b></div>
+   <div class="card-body">
+    <div class="meta">Technology</div>
+    <h3>PC Gaming</h3>
+    <p>Hardware, performance, gaming setups and technology.</p>
+    <span class="read">Explore PC Gaming →</span>
+   </div>
+  </a>
+
+ </div>
+</section>
+
+<section id="news">
+ <div class="section-head">
+  <div class="tag">Latest from NEXORA</div>
+  <h2>Featured stories</h2>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <div class="thumb"><b>FPS</b></div>
+   <div class="card-body">
+    <div class="meta">PC Gaming</div>
+    <h3>Get more from your gaming PC</h3>
+    <p>Learn about gaming performance and useful PC settings.</p>
+    <a class="read" href="#article/pc-performance" onclick="showArticle('pc-performance')">Read article →</a>
+   </div>
+  </div>
+  <div class="card">
+   <div class="thumb purple"><b>NEWS</b></div>
+   <div class="card-body">
+    <div class="meta">Gaming News</div>
+    <h3>Why game updates matter</h3>
+    <p>Discover how new updates can change your favourite games.</p>
+    <a class="read" href="#article/updates" onclick="showArticle('updates')">Read article →</a>
+   </div>
+  </div>
+  <div class="card">
+   <div class="thumb teal"><b>GG</b></div>
+   <div class="card-body">
+    <div class="meta">Community</div>
+    <h3>Gaming is better together</h3>
+    <p>Explore multiplayer games and gaming communities.</p>
+    <a class="read" href="#article/community" onclick="showArticle('community')">Read article →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="about">
+ <div class="tag">About NEXORA</div>
+ <h2>Gaming, beyond play.</h2>
+ <p>NEXORA is an independent gaming website dedicated to news, guides, reviews and gaming culture. Our goal is to make gaming information easy to discover.</p>
+</section>
+
+</div>
+
+<div id="page" class="hidden"></div>
+
 </main>
-<footer class="wrap"><span>© 2026 NEXORA. Independent gaming project.</span><span>Fan-made editorial site · Not affiliated with game publishers.</span></footer>
+
+<footer class="wrap">
+ <span>© 2026 NEXORA. Independent gaming project.</span>
+ <span>Not affiliated with game publishers.</span>
+</footer>
+
+<script>
+const games = {
+ fortnite: {
+  name:"Fortnite",
+  category:"Battle Royale",
+  description:"Everything you need to know about Fortnite. Discover updates, gameplay guides, weapons and the latest news.",
+  articles:[
+   ["Getting started with Fortnite","A beginner-friendly look at Fortnite, its game modes and the basics of Battle Royale."],
+   ["Fortnite updates and new seasons","Discover new content, map changes and features introduced in Fortnite updates."],
+   ["Improve your Fortnite gameplay","Explore useful gameplay tips, settings and strategies."]
+  ]
+ },
+ gta:{
+  name:"Grand Theft Auto V",
+  category:"Open World",
+  description:"Explore Los Santos and discover everything about GTA V and GTA Online.",
+  articles:[
+   ["GTA Online beginner guide","Learn about the world of GTA Online and its main activities."],
+   ["Exploring Los Santos","Discover locations, activities and interesting places in GTA V."],
+   ["GTA Online updates","Find out about new content and changes in the game."]
+  ]
+ },
+ cs2:{
+  name:"Counter-Strike 2",
+  category:"Competitive FPS",
+  description:"Your place for CS2 guides, competitive news, settings and esports.",
+  articles:[
+   ["CS2 settings guide","Learn about graphics, controls and useful game settings."],
+   ["Understanding competitive CS2","Discover competitive modes, teamwork and map knowledge."],
+   ["The world of CS2 esports","Explore professional Counter-Strike and its competitive scene."]
+  ]
+ },
+ pc:{
+  name:"PC Gaming",
+  category:"Technology",
+  description:"Explore gaming hardware, PC performance, technology and gaming setups.",
+  articles:[
+   ["How to improve PC performance","Learn about game settings, drivers and system maintenance."],
+   ["Understanding gaming hardware","Discover what CPUs, GPUs and RAM do in a gaming PC."],
+   ["Building a gaming setup","Explore the components of a gaming setup."]
+  ]
+ }
+};
+
+const articleData = {
+ "pc-performance":{
+  title:"Get more from your gaming PC",
+  text:"Your gaming PC is made up of several important components. Understanding how they work together can help you get a smoother gaming experience.",
+  heading:"Understand your hardware",
+  second:"The graphics card handles most of the visual work in games, while the processor manages many calculations and game processes. RAM helps your system handle multiple tasks."
+ },
+ updates:{
+  title:"Why game updates matter",
+  text:"Game updates are an important part of modern gaming. Developers use them to introduce new content, improve performance and fix problems.",
+  heading:"New experiences",
+  second:"Updates can bring new maps, modes, features and gameplay changes. They help keep games fresh and interesting."
+ },
+ community:{
+  title:"Gaming is better together",
+  text:"Multiplayer games allow people to play together, communicate and work as a team.",
+  heading:"The gaming community",
+  second:"From cooperative missions to competitive matches, gaming communities bring players together around shared interests."
+ }
+};
+
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("page").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+
+function showGame(id){
+ const game=games[id];
+ if(!game)return;
+ document.getElementById("home").classList.add("hidden");
+ const page=document.getElementById("page");
+ page.classList.remove("hidden");
+
+ page.innerHTML=`
+ <a class="back" href="#" onclick="goHome()">← Back to NEXORA</a>
+ <section class="game-hero">
+  <div class="tag">${game.category}</div>
+  <h1>${game.name}</h1>
+  <p class="lead">${game.description}</p>
+ </section>
+ <div class="section-head">
+  <div class="tag">Discover more</div>
+  <h2>${game.name} articles</h2>
+  <p>Guides, information and stories.</p>
+ </div>
+ <div class="grid">
+ ${game.articles.map((a,i)=>`
+  <div class="card">
+   <div class="thumb ${i===1?'purple':i===2?'teal':''}"><b>0${i+1}</b></div>
+   <div class="card-body">
+    <div class="meta">${game.name}</div>
+    <h3>${a[0]}</h3>
+    <p>${a[1]}</p>
+    <a class="read" href="#article/${id}-${i}" onclick="showGameArticle('${id}',${i})">Read more →</a>
+   </div>
+  </div>
+ `).join("")}
+ </div>`;
+ window.scrollTo(0,0);
+}
+
+function showGameArticle(id,index){
+ const game=games[id];
+ if(!game || !game.articles[index])return;
+ const article=game.articles[index];
+ showArticleContent(article[0],article[1],game.name);
+}
+
+function showArticle(id){
+ const a=articleData[id];
+ if(!a)return;
+ showArticleContent(a.title,a.text,"NEXORA",a.heading,a.second);
+}
+
+function showArticleContent(title,intro,category,heading="More to discover",second="Explore more gaming stories and guides on NEXORA."){
+ document.getElementById("home").classList.add("hidden");
+ const page=document.getElementById("page");
+ page.classList.remove("hidden");
+ page.innerHTML=`
+ <div class="article">
+  <a class="back" href="#" onclick="goHome()">← Back to NEXORA</a>
+  <div class="tag">${category} / ARTICLE</div>
+  <h1>${title}</h1>
+  <p>${intro}</p>
+  <h2>${heading}</h2>
+  <p>${second}</p>
+  <div class="about">
+   <div class="tag">NEXORA</div>
+   <h2>Gaming, beyond play.</h2>
+   <p>Discover more gaming news, guides and stories on NEXORA.</p>
+  </div>
+  <a class="btn" href="#" onclick="goHome()">Back to home</a>
+ </div>`;
+ window.scrollTo(0,0);
+}
+</script>
+
 </body>
 </html>
